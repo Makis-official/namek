@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			name="viewport"
+			content="width=device-width,initial-scale=1,viewport-fit=cover"
+		/>
+		<meta name="theme-color" content="#f4eddd" />
+		<title>Намёк · игровой стол</title>
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2228%22%20height%3D%2228%22%20fill%3D%22%23a44032%22%2F%3E%3C%2Fsvg%3E"
+		/>
+		<style>
+			:root {
+				--pine: #203b33;
+				--paper: #f4eddd;
+				--brass: #b89961;
+				--ink: #26392f;
+				--line: #c6bca6;
+				--soft: #605e50;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--pine);
+				font-family: system-ui, sans-serif;
+				color: var(--ink);
+				line-height: 1.45;
+			}
+			main {
+				max-width: 760px;
+				margin: 0 auto;
+				min-height: 100vh;
+				min-height: 100svh;
+				background: var(--paper);
+				display: flex;
+				flex-direction: column;
+			}
+			header,
+			footer {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 12px;
+				color: var(--soft);
+				font-size: 0.75rem;
+				letter-spacing: 0.08em;
+			}
+			header {
+				margin: 0 6%;
+				padding: 20px 0;
+				border-bottom: 1px solid var(--line);
+			}
+			footer {
+				margin: auto 6% 0;
+				padding: 18px 0;
+				border-top: 1px solid var(--line);
+			}
+			article {
+				padding: clamp(24px, 6vw, 52px) 6%;
+				animation: appear 0.16s ease-out;
+			}
+			@keyframes appear {
+				from {
+					opacity: 0.6;
+				}
+				to {
+					opacity: 1;
+				}
+			}
+			h1,
+			h2,
+			.brand,
+			.sig {
+				font-family: Georgia, "Times New Roman", serif;
+				font-weight: 400;
+			}
+			.brand {
+				font-size: 1.28rem;
+				color: var(--pine);
+				letter-spacing: 0;
+			}
+			h1 {
+				font-size: clamp(2.3rem, 7vw, 4.2rem);
+				line-height: 1.06;
+				letter-spacing: -0.045em;
+				margin: 14px 0 20px;
+			}
+			h2 {
+				font-size: clamp(1.7rem, 5vw, 2.7rem);
+				line-height: 1.2;
+				margin: 16px 0;
+			}
+			.over {
+				font-size: 0.74rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.16em;
+				color: #796235;
+			}
+			.note {
+				color: var(--soft);
+				max-width: 52ch;
+			}
+			.hero,
+			.card {
+				border-radius: 8px;
+				padding: clamp(22px, 5vw, 44px);
+				margin: 12px 0 20px;
+			}
+			.hero {
+				background: var(--pine);
+				color: var(--paper);
+				outline: 1px solid #9e8b64;
+				outline-offset: -9px;
+			}
+			.hero .over {
+				color: #dfc48b;
+			}
+			.card {
+				border: 1px solid var(--line);
+				background: #faf6ec;
+			}
+			.hero p,
+			.card p {
+				margin-bottom: 0;
+			}
+			button {
+				font: inherit;
+				cursor: pointer;
+				min-height: 48px;
+				border-radius: 5px;
+				padding: 12px 17px;
+				background: transparent;
+				color: var(--pine);
+				border: 1px solid var(--line);
+				text-align: center;
+			}
+			button:focus-visible,
+			summary:focus-visible {
+				outline: 3px solid #a6732b;
+				outline-offset: 3px;
+			}
+			button:hover {
+				border-color: #7a704e;
+			}
+			.primary {
+				background: var(--pine);
+				color: var(--paper);
+				border-color: var(--pine);
+			}
+			.gold,
+			.active {
+				background: #dfceaa;
+				border-color: #9d8051;
+			}
+			.actions,
+			.grid,
+			.modes {
+				display: grid;
+				gap: 10px;
+				margin-top: 18px;
+			}
+			.grid,
+			.modes {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.tile {
+				text-align: left;
+				background: #fbf7ec;
+				padding: 15px;
+				display: flex;
+				align-items: center;
+				gap: 12px;
+			}
+			.sig {
+				font-size: 1.75rem;
+				line-height: 1;
+				min-width: 32px;
+				color: #806b46;
+			}
+			.modes button {
+				padding: 10px;
+			}
+			.grid .sur {
+				color: var(--paper);
+				background: var(--pine);
+			}
+			.sur .sig {
+				color: #e9ce99;
+			}
+			.disabled {
+				opacity: 0.65;
+			}
+			.timer {
+				font-family: Georgia, serif;
+				font-size: 3.3rem;
+				font-variant-numeric: tabular-nums;
+				line-height: 1.2;
+			}
+			.timer.urgent {
+				color: #9a422c;
+			}
+			.bar {
+				height: 4px;
+				background: #d8cdb8;
+				margin: 12px 0;
+			}
+			.bar i {
+				display: block;
+				background: var(--brass);
+				height: 100%;
+			}
+			.plain {
+				border: none;
+				text-decoration: underline;
+				font-size: 0.9rem;
+				padding: 8px;
+			}
+			.rule {
+				font-size: 0.94rem;
+				color: #695838;
+			}
+			details {
+				margin-top: 22px;
+			}
+			summary {
+				cursor: pointer;
+			}
+			.choice {
+				border-left: 3px solid var(--brass);
+				padding-left: 16px;
+			}
+			.small {
+				font-size: 0.88rem;
+			}
+			button:active {
+				transform: translateY(1px);
+			}
+			@media (max-width: 400px) {
+				.tile {
+					padding: 10px;
+					gap: 5px;
+				}
+				.sig {
+					min-width: 25px;
+				}
+				.grid {
+					gap: 6px;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				* {
+					animation: none !important;
+				}
+			}
+			.back {
+				display: block;
+				border: 0;
+				padding: 0;
+				min-height: 40px;
+				margin: -10px 0 10px;
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+			.grid {
+				max-width: 500px;
+				margin: 20px auto 0;
+			}
+			.grid .category {
+				aspect-ratio: 1;
+				min-width: 0;
+				display: grid;
+				grid-template-rows: 1fr auto;
+				justify-items: center;
+				text-align: center;
+				padding: 14px 5px;
+				font-weight: 600;
+			}
+			.category svg {
+				width: 44%;
+				height: auto;
+				align-self: center;
+				color: #846b42;
+			}
+			.category:nth-child(5) {
+				grid-column: 1/-1;
+				width: calc((100% - 10px) / 2);
+				justify-self: center;
+			}
+			.grid .sur {
+				grid-column: 1/-1;
+				justify-content: center;
+				min-height: 60px;
+			}
+			.sur .sig {
+				min-width: 0;
+			}
+			@media (max-width: 400px) {
+				.category:nth-child(5) {
+					width: calc((100% - 6px) / 2);
+				}
+			}
+			.landing main {
+				background: var(--pine);
+				color: var(--paper);
+			}
+			.landing header,
+			.landing footer {
+				color: #d3c9ae;
+				border-color: #6d7967;
+			}
+			.landing .brand {
+				color: var(--paper);
+			}
+			.landing article {
+				flex: 1;
+				display: grid;
+				place-items: center;
+				padding-block: 36px;
+			}
+			.cover {
+				text-align: center;
+				width: 100%;
+			}
+			.cover svg,
+			.cover .over,
+			.intro span {
+				color: #dcc392;
+			}
+			.cover h1 {
+				font-size: clamp(2.9rem, 10vw, 5rem);
+			}
+			.cover .intro {
+				color: #dfdfcb;
+			}
+			.intro span {
+				padding: 0 0.25em;
+			}
+			.cover .actions {
+				max-width: 320px;
+				margin: 32px auto 0;
+			}
+			.cover button {
+				background: transparent;
+				color: #f7efde;
+				border-color: #829281;
+			}
+			.cover .go {
+				border-color: #dbbf8b;
+				background: #29473d;
+			}
+			.cover button:hover {
+				background: #365246;
+			}
+			.cover button:focus-visible {
+				outline-color: #eed7a7;
+			}
+			.guide h2 {
+				font-size: 1.55rem;
+				margin: 24px 0 8px;
+			}
+			.guide p {
+				margin: 8px 0;
+			}
+			.guide ol {
+				padding-left: 1.4em;
+			}
+			.guide li {
+				padding-left: 0.2em;
+				margin-bottom: 9px;
+			}
+			#topHome {
+				display: inline-flex;
+				gap: 8px;
+				align-items: center;
+				border: 0;
+				padding: 6px 0;
+				min-height: 44px;
+				color: inherit;
+				font-size: 0.9rem;
+			}
+			.landing #topHome {
+				visibility: hidden;
+			}
+			#footRules {
+				display: none;
+			}
+			.landing #footRules {
+				display: block;
+				text-align: center;
+				margin: 0 0 12px;
+			}
+			.landing #footRules a {
+				display: inline-block;
+				padding: 12px;
+				color: #ded6bf;
+				font-size: 0.95rem;
+				text-underline-offset: 5px;
+			}
+			#footRules a:focus-visible {
+				outline: 2px solid var(--brass);
+			}
+			.grid .sur {
+				display: grid;
+				grid-template-columns: 46px 1fr auto;
+				gap: 14px;
+				padding: 14px 20px;
+				color: var(--pine);
+				background: #f9f2df;
+				border: 1px solid #ad9466;
+				border-left: 4px solid #ad9466;
+				text-align: left;
+			}
+			.grid .sur:hover {
+				background: #f1e7ce;
+			}
+			.deck {
+				width: 46px;
+				color: #88703e;
+			}
+			.surtext {
+				display: grid;
+				gap: 2px;
+			}
+			.surtext b {
+				font:
+					1.35rem Georgia,
+					serif;
+			}
+			.surtext small {
+				color: #625b49;
+			}
+			.landing footer {
+				margin-top: 0;
+			}
+		</style>
+		<style>
+			:root {
+				--paper: #f4eddd;
+				--pine: #913e32;
+				--ink: #453931;
+				--line: #cbbba5;
+				--soft: #66594e;
+			}
+			body {
+				background: #e4d8c6;
+			}
+			.landing main,
+			main {
+				background: var(--paper);
+				color: var(--ink);
+			}
+			.landing header,
+			.landing footer {
+				color: var(--soft);
+				border-color: var(--line);
+			}
+			.cover .over,
+			.over,
+			.landing .brand,
+			.brand,
+			.cover .intro span {
+				color: #943f32;
+			}
+			.cover .intro {
+				color: var(--soft);
+			}
+			.logotype svg {
+				width: min(370px, 88%);
+				height: auto;
+			}
+			.cover .go,
+			.primary {
+				background: #963e31;
+				color: #fff7eb;
+				border-color: #963e31;
+			}
+			.cover .go:hover,
+			.primary:hover {
+				background: #7f3229;
+			}
+			.landing #footRules a,
+			#footRules a {
+				color: #774337;
+			}
+			.grid {
+				max-width: 450px;
+			}
+			.category svg {
+				color: #453931;
+				width: clamp(42px, 11vw, 68px);
+			}
+			.grid .sur {
+				background: #ecdbcc;
+				color: #67352b;
+				border: 1px solid #c5a797;
+			}
+			.query {
+				font: 2.4rem Georgia;
+				color: #a44032;
+			}
+			.turnmark svg,
+			.key svg {
+				width: 38px;
+				height: 38px;
+				color: #453931;
+			}
+			.turnmark {
+				margin-bottom: 12px;
+			}
+			.key {
+				display: grid;
+				gap: 8px;
+			}
+			.key div,
+			.mult {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+			}
+			.mult {
+				padding: 12px;
+				background: #ecdfc8;
+				border-radius: 5px;
+			}
+			.mult input {
+				accent-color: #963e31;
+				width: 21px;
+				height: 21px;
+			}
+			.landing .cover .go {
+				color: #fff7eb;
+			}
+			.grid .category:hover {
+				background: #ede2ce;
+			}
+			.landing #footRules a {
+				color: #784337 !important;
+			}
+			.gold {
+				color: #503520;
+			}
+			.sur small {
+				color: inherit !important;
+			}
+			.landing header,
+			.landing footer {
+				display: none;
+			}
+			.landing .cover .plain {
+				color: #794337;
+				background: transparent;
+				border: none;
+			}
+			.turnmark {
+				display: flex;
+				align-items: center;
+				gap: 0.65rem;
+				font:
+					clamp(1.25rem, 5vw, 2rem) Georgia,
+					serif;
+			}
+			.turnmark svg {
+				flex: none;
+			}
+			.gate {
+				min-height: 65svh;
+				display: grid;
+				align-content: center;
+			}
+			.gate .actions button:not(.plain) {
+				min-height: 72px;
+				width: 100%;
+			}
+			.surline {
+				grid-column: 1/-1;
+				width: 100%;
+				border: 0;
+				border-top: 1px solid var(--line);
+				margin: 12px 0;
+			}
+			.grid .sur {
+				min-height: 120px;
+			}
+			.brand {
+				color: #a44032;
+			}
+			footer {
+				justify-content: center;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<button type="button" id="topHome" aria-label="Главная">Главная</button>
+				<span class="brand">Намёк</span>
+			</header>
+			<article id="app" aria-label="Игровой экран"></article>
+			<footer><span>ИГРА НА АССОЦИАЦИИ</span></footer>
+		</main>
+		<script>
+			"use strict";
+			// Метка шаблонов для форматирования HTML внутри экранов.
+			const html = (parts, ...values) =>
+				parts.reduce(
+					(out, part, i) => out + part + (i < values.length ? values[i] : ""),
+					"",
+				);
+			// 1. Колоды и правила категорий
+			const cats = [
+  {
+    "name": "Фраза",
+    "who": "Телефон берёт объясняющий. Не показывай фразу остальным.",
+    "rule": "Объясни выражение, не произнося слова из него и однокоренные.",
+    "hard": "На всё объяснение — не больше пяти слов. Слова из ответа и однокоренные запрещены.",
+    "items": [
+      "Делать из мухи слона",
+      "Это фиаско, братан",
+      "Водить за нос",
+      "Ты не ты, когда голоден",
+      "Бить баклуши",
+      "Я не волшебник, я только учусь",
+      "Сидеть на двух стульях",
+      "Держать язык за зубами",
+      "Считать ворон",
+      "У страха глаза велики",
+      "Зарубить на носу",
+      "Это не баг, это фича",
+      "Как снег на голову",
+      "Я в домике",
+      "Витать в облаках",
+      "Ничего личного, это просто бизнес",
+      "Медведь на ухо наступил",
+      "Тише едешь — дальше будешь",
+      "Семь пятниц на неделе",
+      "Кто не рискует, тот не пьёт шампанского",
+      "Кот наплакал",
+      "Бесплатный сыр бывает только в мышеловке",
+      "Не в своей тарелке",
+      "Красиво жить не запретишь",
+      "Набрать в рот воды",
+      "Не тормози — сникерсни!",
+      "Работа не волк",
+      "Тянуть резину",
+      "Дело в шляпе",
+      "Тянуть кота за хвост",
+      "Взять себя в руки",
+      "Сесть в калошу",
+      "Искать иголку в стоге сена",
+      "Семь раз отмерь один раз отрежь",
+      "На всех парах",
+      "Пальцем в небо",
+      "Водой не разольёшь",
+      "Держать камень за пазухой",
+      "Пройти огонь и воду",
+      "Язык до Киева доведёт",
+      "Крутиться как белка в колесе",
+      "Сесть на шею",
+      "Открыть Америку",
+      "Работать засучив рукава",
+      "Бросать слова на ветер",
+      "Ходить вокруг да около",
+      "Гладить против шерсти",
+      "Знать как свои пять пальцев",
+      "Выйти сухим из воды",
+      "Тише воды ниже травы"
+    ]
+  },
+  {
+    "name": "Да / нет",
+    "who": "Передай телефон помощнику. Тот, чей ход, не должен видеть ответ.",
+    "rule": "Прочитай первую подсказку сразу. Через 40 секунд после запуска станет доступна вторая. На вопросы отвечай только «да» или «нет».",
+    "hard": "Первая подсказка сразу, вторая через 40 секунд. Можно задать не более пяти вопросов.",
+    "items": [
+      [
+        "Штопор",
+        "Это предмет или явление",
+        "Спасает, когда праздник не может начаться"
+      ],
+      [
+        "Компас",
+        "Это предмет или явление",
+        "Его спрашивают, когда не знают, куда идти"
+      ],
+      [
+        "Термос",
+        "Это предмет или явление",
+        "С ним долгая дорога не так страшна"
+      ],
+      [
+        "Дуршлаг",
+        "Это предмет или явление",
+        "Его дырявое дно спасает от лишней воды"
+      ],
+      [
+        "Бинокль",
+        "Это предмет или явление",
+        "Лучший друг того, кто наблюдает"
+      ],
+      [
+        "Будильник",
+        "Это предмет или явление",
+        "Тот, кого все ненавидят по утрам"
+      ],
+      [
+        "Зеркало",
+        "Это предмет или явление",
+        "Показывает правду, но не всегда приятную"
+      ],
+      [
+        "Ластик",
+        "Это предмет или явление",
+        "Его просят о помощи, когда ошиблись"
+      ],
+      [
+        "Палатка",
+        "Это предмет или явление",
+        "Дом, который можно унести на спине"
+      ],
+      [
+        "Скрипка",
+        "Это предмет или явление",
+        "Плачет, но не от грусти"
+      ],
+      [
+        "Пингвин",
+        "Это живое существо",
+        "Носит фрак, но не ходит на приёмы"
+      ],
+      [
+        "Жираф",
+        "Это живое существо",
+        "Видит дальше всех, но не знает, о чём говорят внизу"
+      ],
+      [
+        "Ёж",
+        "Это живое существо",
+        "Носит иголки, но не шьёт"
+      ],
+      [
+        "Кальмар",
+        "Это живое существо",
+        "У него много рук, но он не обнимается"
+      ],
+      [
+        "Крокодил",
+        "Это живое существо",
+        "Улыбается, но не от радости"
+      ],
+      [
+        "Сова",
+        "Это предмет или явление",
+        "Работает, когда все спят"
+      ],
+      [
+        "Улитка",
+        "Это предмет или явление",
+        "Везёт свой дом на себе"
+      ],
+      [
+        "Тигр",
+        "Это предмет или явление",
+        "Полосатый, но не зебра"
+      ],
+      [
+        "Медведь",
+        "Это предмет или явление",
+        "Зимой спит, летом ест"
+      ],
+      [
+        "Обезьяна",
+        "Это предмет или явление",
+        "Передразнивает, но не со зла"
+      ],
+      [
+        "Борщ",
+        "Это предмет или явление",
+        "Красный суп, без которого не садятся за стол"
+      ],
+      [
+        "Пельмени",
+        "Это предмет или явление",
+        "Варятся в воде, а прячутся в тесте"
+      ],
+      [
+        "Шашлык",
+        "Это предмет или явление",
+        "Пахнет дымом и летом"
+      ],
+      [
+        "Мороженое",
+        "Это предмет или явление",
+        "Тает, когда его ждут"
+      ],
+      [
+        "Оливье",
+        "Это предмет или явление",
+        "Салат, который появляется раз в год"
+      ],
+      [
+        "Радуга",
+        "Это предмет или явление",
+        "Бывает после дождя, но не в квартире"
+      ],
+      [
+        "Вулкан",
+        "Это предмет или явление",
+        "Гора, которая умеет сердиться"
+      ],
+      [
+        "Водопад",
+        "Это предмет или явление",
+        "Падает, но не разбивается"
+      ],
+      [
+        "Туман",
+        "Это предмет или явление",
+        "Прячет всё, но не крадёт"
+      ],
+      [
+        "Молния",
+        "Это предмет или явление",
+        "Сверкает, но не зеркало"
+      ],
+      [
+        "Калейдоскоп",
+        "Это можно встретить в окружающем мире",
+        "Внутри видны меняющиеся узоры"
+      ],
+      [
+        "Барометр",
+        "Это можно встретить в окружающем мире",
+        "Измеряет атмосферное давление"
+      ],
+      [
+        "Метроном",
+        "Это можно встретить в окружающем мире",
+        "Отбивает равномерный музыкальный ритм"
+      ],
+      [
+        "Ласты",
+        "Это можно встретить в окружающем мире",
+        "Надевают на ноги для плавания"
+      ],
+      [
+        "Песочные часы",
+        "Это можно встретить в окружающем мире",
+        "Песок пересыпается между двумя колбами"
+      ],
+      [
+        "Магнит",
+        "Это можно встретить в окружающем мире",
+        "Притягивает некоторые металлы"
+      ],
+      [
+        "Флюгер",
+        "Это можно встретить в окружающем мире",
+        "Показывает направление ветра"
+      ],
+      [
+        "Микроскоп",
+        "Это можно встретить в окружающем мире",
+        "Увеличивает очень маленькие объекты"
+      ],
+      [
+        "Шахматы",
+        "Это можно встретить в окружающем мире",
+        "Играют фигурами на клетчатой доске"
+      ],
+      [
+        "Пылесос",
+        "Это можно встретить в окружающем мире",
+        "Убирает пыль с помощью всасывания"
+      ],
+      [
+        "Скворечник",
+        "Это можно встретить в окружающем мире",
+        "Искусственный домик для птиц"
+      ],
+      [
+        "Подзорная труба",
+        "Это можно встретить в окружающем мире",
+        "Помогает рассматривать далёкие предметы"
+      ],
+      [
+        "Скрепка",
+        "Это можно встретить в окружающем мире",
+        "Соединяет листы бумаги"
+      ],
+      [
+        "Парус",
+        "Это можно встретить в окружающем мире",
+        "Ткань использует силу ветра на лодке"
+      ],
+      [
+        "Арбуз",
+        "Это можно встретить в окружающем мире",
+        "Большой плод с зелёной коркой и красной мякотью"
+      ],
+      [
+        "Фламинго",
+        "Это можно встретить в окружающем мире",
+        "Розовая птица часто стоит на одной ноге"
+      ],
+      [
+        "Термометр",
+        "Это можно встретить в окружающем мире",
+        "Измеряет температуру"
+      ],
+      [
+        "Снежинка",
+        "Это можно встретить в окружающем мире",
+        "Кристалл льда падает зимой"
+      ],
+      [
+        "Лабиринт",
+        "Это можно встретить в окружающем мире",
+        "Сеть запутанных проходов"
+      ],
+      [
+        "Карусель",
+        "Это можно встретить вокруг нас",
+        "Название начинается на букву «К»"
+      ]
+    ]
+  },
+  {
+    "name": "Покажи",
+    "who": "Экран видит только тот, кто показывает.",
+    "rule": "Покажи, что делаешь и чем. Без слов и звуков.",
+    "hard": "Покажи одной рукой, без слов и звуков.",
+    "items": [
+      "Чистишь зубы вилкой",
+      "Забиваешь гвоздь сковородой",
+      "Чешешь спину вилкой",
+      "Режешь хлеб линейкой",
+      "Копаешь яму ложкой",
+      "Гладишь рубашку скалкой",
+      "Открываешь бутылку ножницами",
+      "Ешь суп вилкой",
+      "Моешь посуду зубной щёткой",
+      "Размешиваешь чай молотком",
+      "Стрижёшь ногти ложкой",
+      "Наливаешь воду в сито",
+      "Подметаешь пол щёткой для волос",
+      "Ловишь рыбу сачком",
+      "Красишь ногти маркером",
+      "Вытираешь пыль носком",
+      "Чистишь картошку ножницами",
+      "Рубишь торт топором",
+      "Ешь спагетти через трубочку",
+      "Пьёшь чай из тарелки",
+      "Пишешь письмо кисточкой",
+      "Моешь пол зонтом",
+      "Моешь окно тапком",
+      "Утюжишь брюки кастрюлей",
+      "Наливаешь чай в носок",
+      "Солишь суп сахаром",
+      "Зашиваешь пуговицу ложкой",
+      "Гребёшь на лодке сковородой",
+      "Стрижёшь газон ножницами",
+      "Распиливаешь колбасу пилой",
+      "Ищешь иголку в сене",
+      "Чистишь снег зубной щёткой",
+      "Наливаешь чай из невидимого чайника",
+      "Пытаешься поймать шляпу на ветру",
+      "Моешь окно сидя на верблюде",
+      "Собираешь монеты в толстых перчатках",
+      "Запускаешь воздушного змея в комнате",
+      "Подкрадываешься к спящему дракону",
+      "Зашиваешь огромную дырку",
+      "Едешь на невидимом велосипеде",
+      "Разворачиваешь длинный свиток",
+      "Достаёшь мяч из-под дивана",
+      "Пробуешь поймать мыльный пузырь",
+      "Заколачиваешь гвоздь тапком",
+      "Пытаешься удержать тяжёлую дверь",
+      "Вешаешь картину на кривой стене",
+      "Читаешь очень тяжёлую книгу",
+      "Ищешь ключи в глубоком кармане",
+      "Плывёшь среди медуз",
+      "Надеваешь тесные сапоги"
+    ]
+  },
+  {
+    "name": "Нарисуй",
+    "who": "Экран видит только художник. Приготовь блокнот и карандаш.",
+    "rule": "Нарисуй два предмета в блокноте. Никаких букв и цифр. Угадывать можно сразу.",
+    "hard": "Нарисуй оба предмета одной непрерывной линией. Буквы и цифры запрещены.",
+    "items": [
+      [
+        "карманные часы",
+        "клетка с попугаем"
+      ],
+      [
+        "карманные часы",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "карманные часы",
+        "кухонный дуршлаг"
+      ],
+      [
+        "карманные часы",
+        "связка ключей"
+      ],
+      [
+        "карманные часы",
+        "кормушка с птицами"
+      ],
+      [
+        "воздушный змей",
+        "клетка с попугаем"
+      ],
+      [
+        "воздушный змей",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "воздушный змей",
+        "кухонный дуршлаг"
+      ],
+      [
+        "воздушный змей",
+        "связка ключей"
+      ],
+      [
+        "воздушный змей",
+        "кормушка с птицами"
+      ],
+      [
+        "зубная щётка",
+        "клетка с попугаем"
+      ],
+      [
+        "зубная щётка",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "зубная щётка",
+        "кухонный дуршлаг"
+      ],
+      [
+        "зубная щётка",
+        "связка ключей"
+      ],
+      [
+        "зубная щётка",
+        "кормушка с птицами"
+      ],
+      [
+        "телескоп",
+        "клетка с попугаем"
+      ],
+      [
+        "телескоп",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "телескоп",
+        "кухонный дуршлаг"
+      ],
+      [
+        "телескоп",
+        "связка ключей"
+      ],
+      [
+        "телескоп",
+        "кормушка с птицами"
+      ],
+      [
+        "кастрюля",
+        "клетка с попугаем"
+      ],
+      [
+        "кастрюля",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "кастрюля",
+        "кухонный дуршлаг"
+      ],
+      [
+        "кастрюля",
+        "связка ключей"
+      ],
+      [
+        "кастрюля",
+        "кормушка с птицами"
+      ],
+      [
+        "швейная машинка",
+        "клетка с попугаем"
+      ],
+      [
+        "швейная машинка",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "швейная машинка",
+        "кухонный дуршлаг"
+      ],
+      [
+        "швейная машинка",
+        "связка ключей"
+      ],
+      [
+        "швейная машинка",
+        "кормушка с птицами"
+      ],
+      [
+        "песочные часы",
+        "клетка с попугаем"
+      ],
+      [
+        "песочные часы",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "песочные часы",
+        "кухонный дуршлаг"
+      ],
+      [
+        "песочные часы",
+        "связка ключей"
+      ],
+      [
+        "песочные часы",
+        "кормушка с птицами"
+      ],
+      [
+        "парусная лодка",
+        "клетка с попугаем"
+      ],
+      [
+        "парусная лодка",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "парусная лодка",
+        "кухонный дуршлаг"
+      ],
+      [
+        "парусная лодка",
+        "связка ключей"
+      ],
+      [
+        "парусная лодка",
+        "кормушка с птицами"
+      ],
+      [
+        "скрипка",
+        "клетка с попугаем"
+      ],
+      [
+        "скрипка",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "скрипка",
+        "кухонный дуршлаг"
+      ],
+      [
+        "скрипка",
+        "связка ключей"
+      ],
+      [
+        "скрипка",
+        "кормушка с птицами"
+      ],
+      [
+        "пишущая машинка",
+        "клетка с попугаем"
+      ],
+      [
+        "пишущая машинка",
+        "перевёрнутый зонтик"
+      ],
+      [
+        "пишущая машинка",
+        "кухонный дуршлаг"
+      ],
+      [
+        "пишущая машинка",
+        "связка ключей"
+      ],
+      [
+        "пишущая машинка",
+        "кормушка с птицами"
+      ]
+    ]
+  },
+  {
+    "name": "Синхронизация",
+    "who": "Здесь нет секрета: посмотрите на экран вдвоём.",
+    "rule": "На счёт три назовите по ассоциации. Не совпали? Ищите общее для двух только что названных слов. Не повторяйте прежние слова.",
+    "hard": "Те же правила, но всего две попытки вместо пяти.",
+    "items": [
+      "Кино",
+      "Вокзал",
+      "Полночь",
+      "Ярмарка",
+      "Ливень",
+      "Детство",
+      "Каникулы",
+      "Костёр",
+      "Перрон",
+      "Тишина",
+      "Море",
+      "Балкон",
+      "Утро",
+      "Цирк",
+      "Музей",
+      "Чердак",
+      "Туман",
+      "Пикник",
+      "Гроза",
+      "Письмо",
+      "Карнавал",
+      "Зима",
+      "Шоколад",
+      "Остров",
+      "Суббота",
+      "Библиотека",
+      "Пустыня",
+      "Сад",
+      "Театр",
+      "Мастерская",
+      "Радуга",
+      "Почта",
+      "Океан",
+      "Фестиваль",
+      "Путешествие",
+      "Фонарик",
+      "Январь",
+      "Мелодия",
+      "Тропинка",
+      "Стекло",
+      "Зеркало",
+      "Космос",
+      "Праздник",
+      "Бутерброд",
+      "Ключ",
+      "Ветер",
+      "Рюкзак",
+      "Облако",
+      "Башня",
+      "Снег"
+    ]
+  }
+];
+			// 2. Состояние партии и перемешивание
+			const key = "namek.deck.30.v1",
+				app = document.querySelector("#app");
+			let store = {};
+			try {
+				const data = JSON.parse(localStorage.getItem(key) || "{}");
+				if (data && typeof data === "object") store = data;
+			} catch {}
+			// Сид с привязкой к дате: разные дни дают разный порядок колоды.
+			const dateKey = (() => {
+				const d = new Date();
+				return (
+					d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()
+				);
+			})();
+			let seed =
+				(dateKey ^
+					Math.floor(performance.now() * 1000) ^
+					Math.floor(Math.random() * 4294967296)) >>>
+				0;
+			try {
+				seed ^= crypto.getRandomValues(new Uint32Array(1))[0];
+			} catch {}
+			if (!seed) seed = 123456789;
+			function rnd(n) {
+				seed ^= seed << 13;
+				seed ^= seed >>> 17;
+				seed ^= seed << 5;
+				return Math.floor(((seed >>> 0) / 4294967296) * n);
+			}
+			function draw(id, n) {
+ const pool = id === "sur" ? cats.map(c=>c.name) : cats[Number(id.slice(1))].items.map(q=>JSON.stringify(q));
+ const key = "namek-content-v3-"+id; let seen=[];
+ try { seen=JSON.parse(localStorage.getItem(key)||"[]"); if(!Array.isArray(seen)) seen=[]; } catch(e) { seen=[]; }
+ let available=pool.map((v,i)=>({v,i})).filter(x=>!seen.includes(x.v));
+ if(!available.length){const last=seen[seen.length-1];seen=[];available=pool.map((v,i)=>({v,i}));if(n>1)available=available.filter(x=>x.v!==last);}
+ let k;try { const a=new Uint32Array(1);crypto.getRandomValues(a);k=Math.floor(a[0]/4294967296*available.length); } catch(e){k=Math.floor(Math.random()*available.length);}
+ const chosen=available[k];seen.push(chosen.v);try{localStorage.setItem(key,JSON.stringify(seen))}catch(e){}return chosen.i;
+}
+
+			let screen = "",
+				mode = "normal",
+				cat = 0,
+				hard = false,
+				item,
+				attempt = 1,
+				deadline = 0,
+				tick = null,
+				hidden = false,
+				resultTitle = "",
+				resultText = "";
+			const btn = (label, action, cls = "") => html`
+				<button class="${cls}" data-a="${action}">${label}</button>
+			`;
+			function paint(id, html) {
+				screen = id;
+				document.body.classList.toggle("landing", id === "home");
+				app.innerHTML =
+					(["pre", "task", "expired", "risk"].includes(id)
+						? '<div class="turnmark">' +
+							symbols[cat] +
+							"<strong>" +
+							cats[cat].name +
+							"</strong></div>"
+						: "") + html;
+				window.scrollTo(0, 0);
+				let title = app.querySelector("h1,h2");
+				if (title) {
+					title.tabIndex = -1;
+					title.focus({ preventScroll: true });
+					title.style.outline = "none";
+				}
+			}
+            // Разрешение на звук запрашивается по действию пользователя.
+            let audioCtx;
+            function unlockSound() {
+                try { const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContext) return;
+                    if (!audioCtx) audioCtx = new AudioContext();
+                    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+                } catch (_) {}
+            }
+            function beep() {
+                try {
+                    if (!audioCtx || audioCtx.state !== "running") return;
+                    const now = audioCtx.currentTime;
+                    // Шесть коротких чередующихся тонов, общий сигнал — 3 секунды.
+                    for (let i = 0; i < 6; i++) {
+                        const start = now + i * 0.5;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = "sine";
+                        osc.frequency.value = i % 2 ? 660 : 880;
+                        gain.gain.setValueAtTime(0.0001, start);
+                        gain.gain.exponentialRampToValueAtTime(0.65, start + 0.025);
+                        gain.gain.setValueAtTime(0.65, start + 0.36);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(start);
+                        osc.stop(start + 0.5);
+                    }
+                } catch (_) {}
+            }
+            document.addEventListener("click", unlockSound);
+
+			function stop() {
+				clearInterval(tick);
+				tick = null;
+				deadline = 0;
+			}
+			const symbols = [
+				'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" color="currentColor"><path d="M14 13H48Q53 13 53 19V37Q53 43 47 43H31L19 53V43H15Q10 43 10 38V19Q10 13 14 13Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 24H41 M21 32H34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+				'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" color="currentColor"><path d="M8 31 14 38 27 21 M38 24 53 39 M53 24 38 39" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+				'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M212.24,30A28,28,0,0,0,161,36.77L148,85.09,135.05,36.77A28,28,0,1,0,81,51.26l9.38,35-8.73-1.68A28,28,0,0,0,56.8,132.38,27.86,27.86,0,0,0,48,152.87V160a80,80,0,0,0,80,80h.61c43.78-.33,79.39-36.62,79.39-80.9v-3.34a55.88,55.88,0,0,0-11.77-34.27L215,51.26A27.8,27.8,0,0,0,212.24,30ZM97.61,38a12,12,0,0,1,22,2.9l14.77,55.15a28,28,0,0,0-14,4.77,2.26,2.26,0,0,0-.16-.26A27.65,27.65,0,0,0,108,90.35L96.42,47.12A11.94,11.94,0,0,1,97.61,38Zm-33.36,71.6a12,12,0,0,1,14.25-9.34l20.71,4a12,12,0,0,1,9.36,14.16,12,12,0,0,1-14.25,9.34l-20.75-4a12,12,0,0,1-9.32-14.15Zm0,40.72a12,12,0,0,1,14-9.37l10.11,2a12,12,0,0,1,9.36,14.15,12,12,0,0,1-14.2,9.35l-10-2a12,12,0,0,1-9.34-14.16ZM192,159.1c0,35.53-28.49,64.64-63.5,64.9a64.08,64.08,0,0,1-61.56-44.78,30.74,30.74,0,0,0,3.48.95h0l10,2a28.33,28.33,0,0,0,5.61.57,28,28,0,0,0,24.16-42.14c.79-.43,1.57-.89,2.32-1.4l.16.26a27.82,27.82,0,0,0,17.78,12l6.32,1.26a36,36,0,0,0,9.53,32.49A8,8,0,0,0,157.71,174a20,20,0,0,1-3.31-23.51,8,8,0,0,0-5.46-11.66l-15.34-3.07a12,12,0,0,1-9.35-14.15h0a12,12,0,0,1,14.18-9.35l21.41,4.28A40.1,40.1,0,0,1,192,155.76Zm7.59-112-16.62,62a55.55,55.55,0,0,0-20-8.28l-2.5-.5L176.4,40.91a12,12,0,1,1,23.18,6.21Z"/></svg>',
+				'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" color="currentColor"><path d="M12 51 15 39 42 12Q44 10 46 12L51 17Q53 19 51 21L24 48Z M16 39 24 47 M37 51H53" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+				'<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor" color="currentColor"><circle cx="24" cy="32" r="14" stroke="currentColor" stroke-width="4" fill="none"/><circle cx="40" cy="32" r="14" stroke="currentColor" stroke-width="4" fill="none"/></svg>',
+			];
+			// 3. Экраны: обложка, правила, ход, результат
+			function home() {
+				stop();
+				paint(
+					"home",
+					html`<div class="cover"><p class="over">Карманная колода заданий</p><h1 aria-label="Намёк" class="logotype"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 97"><title>Намёк — Киноварь</title><g id="wordmark" fill="#A44032" ><g id="letter-1" transform="translate(4 0)"><path d="M0 19h16l-2 6v60l3 4h-17l3-6V25Z"/><path d="M35 19h16l-2 6v60l3 4h-17l3-6V25Z"/><polygon points="10,50 41,44 41,53 10,59"/></g><g id="letter-2" transform="translate(61 0)"><path fill-rule="evenodd" d="M0 89 15 21 24 16 43 89H29l-4-17H12L9 89Z M15 63l4-23 5 23Z"/></g><g id="letter-3" transform="translate(111 0)"><path d="M0 19h16l-2 6v60l3 4h-17l3-6V25Z"/><path d="M41 19h16l-2 6v60l3 4h-17l3-6V25Z"/><polygon points="9,19 17,19 29,54 45,19 50,23 30,77 25,80"/></g><g id="letter-4" transform="translate(177 0)"><path d="M0 19h16l-2 6v60l3 4h-17l3-6V25Z"/><polygon points="10,19 40,19 40,32 32,26 10,26"/><polygon points="10,50 34,45 34,57 10,57"/><polygon points="10,82 31,82 41,73 40,89 10,89"/><polygon points="8,9 14,1 20,9 14,15"/><polygon points="25,9 31,1 37,9 31,15"/></g><g id="letter-5" transform="translate(228 0)"><path d="M0 19h16l-2 6v60l3 4h-17l3-6V25Z"/><polygon points="11,56 35,20 47,18 22,53 48,89 31,89 13,61"/></g></g></svg></h1><div class="actions">${btn("Начать игру →", "menu", "go")}${btn("Краткие правила", "rules", "plain")}</div></div>`,
+				);
+			}
+			function rules() {
+				paint(
+					"rules",
+					html`
+						<div class="over">Памятка за столом</div>
+						<h1>Краткие правила</h1>
+						<section class="guide">
+<details open><summary><b>Перед партией</b></summary><p><b>Цель.</b> Первым набери 15 монет, затем доиграйте круг. Побеждает не обязательно тот, кто первым достиг 15, а тот, у кого к концу круга больше монет.</p><p><b>Подготовка.</b> Разложите поле. Каждому — брусок и отличимую от него метку того же игрока. Бруски поставьте на центральный старт. Рядом положите кубик, чистую бумагу, карандаш и банк монет. Перемешайте 20 карт лицом вниз. Откройте приложение на телефоне активного игрока. Для звукового сигнала проверьте громкость устройства.</p><p><b>Лично или парами.</b> Без пар играют 2–4 человека, каждый за себя. Парами играют 4, 6 или 8 человек: от двух до четырёх пар. У пары общие брусок, метка, монеты и карта на руке. В каждом новом ходе меняйтесь ролями. Выберите первого игрока и ходите по часовой стрелке.</p></details>
+<details><summary><b>Один ход</b></summary><p><b>1. Проложи маршрут.</b> Брось кубик и отсчитай ровно столько шагов по горизонтали и вертикали. Можно поворачивать, но нельзя выходить за край, ходить по диагонали и наступать на одну клетку дважды за ход. На цель поставь метку. Брусок пока не двигай.</p><p><b>2. Выбери знак.</b> В приложении нажми знак конечной клетки. Ответь на отдельный вопрос «Есть уголок ×2?». Ориентируйся только на уголок своей клетки. Для знака «?» нажми «Сюрприз»: приложение само выберет категорию без вопроса про ×2.</p><p><b>3. Передай телефон.</b> Сначала прочитай «Кому смотреть». Только затем нажми «Открыть задание». В четырёх категориях запусти 60 секунд вручную. В «Синхронизации» первая попытка начинается при открытии задания; на каждую попытку даётся 15 секунд. Можно скрыть текст на экране. После отсчёта укажи, успел ли прозвучать ответ до окончания времени.</p><p><b>4. Заверши ход.</b> За успех перенеси брусок на метку и возьми 1 монету. При неудаче оставайся на месте: награды нет, прежние монеты сохраняются. Убери метку и нажми «Следующий ход». Для ×2 и «?» смотри дальше.</p></details>
+<details><summary><b>Слова и вопросы</b></summary><p><b>Фраза.</b> Телефон у объясняющего. Передай смысл выражения, не используя слов из него и однокоренных. Остальные называют выражение. На усложнении ×2 на всё объяснение — не более пяти слов.</p><p><b>Да / нет.</b> Телефон у помощника, не у отгадывающего. Прочитай первую подсказку вслух сразу; вторая появится через 40 секунд после запуска таймера. Активный игрок задаёт вопросы, помощник отвечает «да» или «нет». Цель — назвать секретный предмет. На усложнении ×2 можно задать максимум пять вопросов.</p><p><b>Кто отвечает.</b> В личной игре во «Фразе», «Покажи» и «Нарисуй» угадывают остальные. Для «Да / нет» и «Синхронизации» помощник — сосед слева. В парной игре во всех категориях помогает только напарник.</p></details>
+<details><summary><b>Жесты и рисунки</b></summary><p><b>Покажи.</b> Задание видит только тот, кто показывает. Изобрази и действие, и то, чем его выполняют: например, «чистишь зубы вилкой». Просто назвать действие недостаточно. Не говори и не издавай звуков. На усложнении ×2 показывай только одной рукой.</p><p><b>Нарисуй.</b> Художник смотрит в телефон и рисует оба заданных предмета в блокноте. Остальные могут угадывать с первого штриха. Для успеха нужны оба ответа. Буквы и цифры запрещены. На усложнении ×2 нарисуй оба предмета одной линией, не отрывая карандаш.</p><p><b>Бонус помощнику.</b> В личной игре первый угадавший или назначенный помощник после успеха может передвинуть свой брусок на одну соседнюю по стороне клетку. Её эффект не запускается. Не более одного такого шага за ход. В парной игре этого бонуса нет.</p></details>
+<details><summary><b>Синхронизация</b></summary><p><b>Два игрока, один экран.</b> Оба видят стартовое слово. На счёт «три» одновременно назовите по одной ассоциации. Совпали — нажмите «Совпали». На каждую попытку даётся 15 секунд; всего пять попыток.</p><p><b>Если ответы разные.</b> Нажмите «Не совпали». Теперь ищите общее не для стартового слова, а для двух только что названных. Не повторяйте прежние слова. Например, к слову «кино» прозвучали «экран» и «зал»; следующую пару ответов придумайте уже к ним.</p><p><b>На усложнении.</b> Приложение выдаёт новое стартовое слово. Действуют те же правила, но есть лишь две попытки. Когда попытки исчерпаны, приложение завершает ход.</p></details>
+<details><summary><b>Риск и сюрприз</b></summary><p><b>Уголок ×2.</b> Сначала выполни обычное задание. При успехе выбери: забрать одну монету и переместиться или рискнуть ею ради второй. При риске открой НОВОЕ задание той же категории с ограничением. Успех — две монеты всего и перемещение. Неудача — ноль за этот ход и брусок остаётся на месте. Уже заработанный шаг помощника не отменяется.</p><p><b>Знак «?».</b> Нажми «Сюрприз». За успех перенеси брусок, возьми одну монету и верхнюю карту физической колоды. При неудаче — ни монеты, ни карты. Усложнения ×2 здесь нет.</p><p><b>Как играть карты.</b> Бонус выполни сразу, модификатор сохрани до указанного момента. На руке — один модификатор на игрока или пару; если пришёл второй, выбери один, другой сбрось. После применения положи карту в сброс. Если колода пуста, перемешай сброс. Эффекты исполняйте за столом, не меняя таймер или результат в телефоне.</p></details>
+<details><summary><b>Финиш и памятка</b></summary><p><b>Последний круг.</b> Как только игрок или пара набрали не менее 15 монет, закончите текущий круг так, чтобы у всех было поровну ходов. Побеждает наибольшая сумма. Если лидеры равны, только они играют ещё по одному ходу; сравнивайте после полного дополнительного круга.</p><p><b>Проверка на примере.</b> Ты дошёл до «Нарисуй ×2». Оба предмета угаданы. Можно сразу взять 1 монету. Вместо этого ты выбираешь риск: теперь нужно нарисовать новую пару одной линией. Не успел — брусок остаётся на старой клетке, монету за первый этап не берёшь.</p><p><b>Договорённости тестовой версии.</b> На одной клетке могут стоять несколько брусков. Старт можно пересекать, но не назначать целью. Если монет нет, ведите счёт на бумаге. Карту, меняющую выбор категории, играйте только в случаях, указанных на самой карте.</p></details>
+<h2>Знаки поля</h2><div class="key">${cats.map((v,i)=>html`<div>${symbols[i]} ${v.name}</div>`).join("")}</div></section>
+						<div class="actions">
+							${btn("К выбору категории →", "menu", "primary")}
+						</div>
+					`,
+				);
+			}
+			const drawings = [
+				'<path d="M9 12h46v28H31L18 51V40H9z"/><path d="M20 22h6l-4 8m12-8h6l-4 8"/>',
+				'<circle cx="32" cy="32" r="21"/><path d="M32 11a21 21 0 0 0 0 42z" fill="currentColor"/>',
+				'<path d="M19 35V19q3-6 6 0v12-18q3-6 6 0v17-20q3-6 6 0v20-15q3-6 6 0v17l3-7q4-5 7 0l-7 21q-4 10-14 10-8 0-14-8L9 34q0-7 6-3z"/>',
+				'<path d="M11 51l4-14L43 9l11 11-28 28zM15 37l11 11m13-35 11 11M32 53h21"/>',
+				'<circle cx="23" cy="32" r="16"/><circle cx="41" cy="32" r="16"/>',
+			];
+			function menu() {
+				stop();
+				mode = "normal";
+				hard = false;
+				paint(
+					"menu",
+					html`
+						<div class="over">01 / Новый ход</div>
+						<h1>На какой клетке метка?</h1>
+						<p class="note">
+							Поставь метку на поле и выбери знак своей клетки.
+						</p>
+						<div class="grid">
+							${cats.map((x, i) => btn(`${symbols[i]}<span>${x.name}</span>`, "cat:" + i, "tile category")).join("")}
+							<hr class="surline" />
+							${btn('<strong class="query">?</strong><span class="surtext"><b>Сюрприз</b><small>Случайная категория</small></span><span aria-hidden="true">→</span>', "sur", "tile sur")}
+						</div>
+					`,
+				);
+			}
+			// Перед открытием задания игрок явно выбирает тип клетки.
+			function gate() {
+				paint(
+					"gate",
+					html`
+						<section class="gate">
+							<p class="over">Тип клетки</p>
+							<h1>Есть уголок ×2?</h1>
+							<p>Посмотри в верхний угол отмеченной клетки.</p>
+							<div class="actions">
+								${btn("Да, есть ×2", "double", "gold")}${btn("Нет, обычная клетка", "normal", "primary")}${btn("Назад к категориям", "menu", "plain")}
+							</div>
+						</section>
+					`,
+				);
+			}
+			function pre() {
+				paint(
+					"pre",
+					html`
+						<div class="over">
+							${mode === "sur" ? "Сюрприз" : hard ? "Усложнение ×2" : mode === "double" ? "Клетка ×2 · первый этап" : "Обычная клетка"}
+						</div>
+						<div class="card">
+							<div class="over">Кому смотреть</div>
+							<h2>${cats[cat].who}</h2>
+							<p>${hard ? cats[cat].hard : cats[cat].rule}</p>
+						</div>
+						<div class="actions">
+							${btn("Открыть задание", "reveal", "primary")}${!hard && mode !== "sur" ? btn("Изменить выбор", "menu", "plain") : ""}
+						</div>
+					`,
+				);
+			}
+			function reveal() {
+				item = cats[cat].items[draw("q" + cat, cats[cat].items.length)];
+				attempt = 1;
+				hidden = false;
+                if(cat===4){deadline=Date.now()+15000; tick=setInterval(update,150);}
+				task();
+			}
+			function card() {
+				const shown = hidden
+					? "Задание скрыто"
+					: cat === 3
+						? item.join(" и ")
+						: Array.isArray(item)
+							? item[0]
+							: item;
+				return html`
+					<div class="card">
+						<div class="over">
+							${cat === 1 ? "Секретный ответ" : cat === 4 ? "Стартовое слово" : "Твоё задание"}
+						</div>
+						<h2>${shown}</h2>
+						${
+							cat === 1
+								? html`
+										<p>Первая подсказка: «${item[1]}»</p><p id="hint2">Вторая подсказка доступна через 40 секунд после запуска.</p>
+									`
+								: ""
+						}
+						<p class="rule">${hard ? cats[cat].hard : cats[cat].rule}</p>
+					</div>
+				`;
+			}
+			function task() {
+				paint(
+					"task",
+					html`
+						<div class="over">${hard ? "Усложнение ×2" : "Мини-игра"}</div>
+						${card()}${
+							cat === 4
+								? html`
+										<div class="timer" id="clock" role="timer">0:15</div><div class="bar"><i id="fill"></i></div><p>
+											Попытка
+											<b>${attempt} из ${hard ? 2 : 5}</b>
+											. Раз, два, три!
+										</p>
+										<div class="actions">
+											${btn("Совпали", "won", "primary")}${btn("Не совпали", "miss")}
+										</div>
+									`
+								: deadline
+									? html`
+											<div class="timer" id="clock" role="timer">1:00</div>
+											<div class="bar"><i id="fill"></i></div>
+											<div class="actions">
+												${btn("Угадали", "won", "primary")}${btn("Не справились", "lost")}${btn(hidden ? "Показать задание" : "Скрыть задание", "hide", "plain")}
+											</div>
+										`
+									: html`
+											<p class="note">
+												Время ещё не идёт. Запусти отсчёт, когда игроки готовы.
+											</p>
+											<div class="actions">
+												${btn("Запустить 60 секунд", "start", "primary")}
+											</div>
+										`
+						}
+					`,
+				);
+				if (deadline) update();
+			}
+			function update() {
+				if (!deadline) return;
+				let left = deadline - Date.now();
+				if (left <= 0 && cat === 4) {beep(); syncMiss(); return;}
+                if (left <= 0) {
+                    beep();
+					stop();
+					paint(
+						"expired",
+						html`
+							<div class="over">Время вышло</div>
+							<h1>Стоп!</h1>
+							<p>Ответ прозвучал до сигнала?</p>
+							<div class="actions">
+								${btn("Да, успели", "won", "primary")}${btn("Нет, время вышло", "lost")}
+							</div>
+						`,
+					);
+					return;
+				}
+				const s = Math.ceil(left / 1000),
+					el = document.querySelector("#clock");
+				if (cat === 1) {const hint=document.querySelector("#hint2");if(hint) hint.textContent=left<=20000?"Вторая подсказка: «"+item[2]+"»":"Вторая подсказка через "+Math.ceil((left-20000)/1000)+" с";}
+                if (el) {
+					el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+					el.classList.toggle("urgent", s <= 10);
+					document.querySelector("#fill").style.width = Math.max(0, Math.min(100, left / (cat === 4 ? 150 : 600))) + "%";
+				}
+			}
+            function syncMiss(){ if(attempt >= (hard ? 2 : 5)){finish(false);return;} attempt++; deadline=Date.now()+15000;task(); }
+
+			function won() {
+				stop();
+				if (mode === "double" && !hard) {
+					paint(
+						"risk",
+						html`
+							<div class="over">Первый успех</div>
+							<h1>Монета или риск?</h1>
+							<p class="choice">
+								Одна монета уже заработана. Если на отмеченной клетке есть знак
+								×2, можно рискнуть ею ради второй.
+							</p>
+							<div class="card">
+								<div class="over">${cats[cat].name} / Усложнение</div>
+								<p>${cats[cat].hard}</p>
+								<p>
+									Успех — 2 монеты всего. Неудача — 0 и никакого перемещения.
+								</p>
+							</div>
+							<p class="small note">
+								В личной игре помощник уже заработал бонусный шаг. Решение о
+								риске его не отменяет.
+							</p>
+							<div class="actions">
+								${btn("Забрать 1 монету", "bank", "primary")}${btn("Клетка ×2 · рискнуть", "risk", "gold")}
+							</div>
+						`,
+					);
+				} else finish(true);
+			}
+			function finish(ok) {
+				stop();
+				let amt = ok ? (hard ? 2 : 1) : 0;
+				paint(
+					"end",
+					html`
+						<div class="over">Ход завершён</div>
+						<h1>${["Без монет", "Одна монета", "Две монеты"][amt]}</h1>
+						<p>
+							${ok ? "Перенеси фигурку на отмеченную клетку и возьми награду." : "Фигурка остаётся на месте. Монеты за прошлые ходы сохраняются."}
+							Забери
+							метку.${ok && mode === "sur" ? " Возьми ещё верхнюю карту сюрприза." : ""}
+						</p>
+						<p class="small note">
+							${ok ? "В личной игре — не более одного бонусного шага помощнику за ход. Если кто-то набрал 15 монет, доиграйте круг." : ""}
+						</p>
+						<div class="actions">
+							${btn("Следующий ход →", "menu", "primary")}
+						</div>
+					`,
+				);
+			}
+			// 4. Действия игроков и навигация
+			app.addEventListener("click", (e) => {
+				const b = e.target.closest("button[data-a]");
+				if (!b) return;
+				let [a, v] = b.dataset.a.split(":");
+				if (a === "home") home();
+				else if (a === "rules") rules();
+				else if (a === "menu") menu();
+				else if (a === "cat") {
+					cat = +v;
+					gate();
+				} else if (a === "sur") {
+					mode = "sur";
+					cat = draw("sur", cats.length);
+					pre();
+				} else if (a === "double" || a === "normal") {
+					mode = a;
+					pre();
+				} else if (a === "reveal") reveal();
+				else if (a === "start") {
+					deadline = Date.now() + 60000;
+					task();
+					tick = setInterval(update, 150);
+				} else if (a === "hide") {
+					hidden = !hidden;
+					task();
+				} else if (a === "miss") {
+					syncMiss();
+				} else if (a === "won") won();
+				else if (a === "lost") finish(false);
+				else if (a === "bank") finish(true);
+				else if (a === "risk") {
+					hard = true;
+					pre();
+				}
+			});
+			document.querySelector("#topHome").onclick = () => {
+				if (
+					["task", "risk", "expired"].includes(screen) &&
+					!confirm("Выйти на главную и завершить текущий ход?")
+				)
+					return;
+				home();
+			};
+			document.addEventListener("visibilitychange", () => {
+				if (!document.hidden && deadline) update();
+			});
+			home();
+		</script>
+		<!-- HandPeace / Phosphor Icons
+MIT License
+
+Copyright (c) 2023 Phosphor Icons
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+	</body>
+</html>
